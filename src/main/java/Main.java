@@ -1,55 +1,60 @@
-// import static org.junit.jupiter.api.Assertions.assertEquals;
 
-// import org.junit.jupiter.api.Test;
 import java.util.Scanner;
+
 public class Main {
   public static void main(String[] args) {
     Scanner scanner = new Scanner(System.in);
+    
+    // Pedir datos del cliente
+    System.out.println("Ingrese su edad: ");
+    int edad = scanner.nextInt();
+    scanner.nextLine(); // Limpiar buffer
+    
     System.out.println("Ingrese el nombre del producto: ");
     String nombre = scanner.nextLine();
-    System.out.println("Ingrese el precio del producto: ");
+    
+    System.out.println("Ingrese el precio unitario del producto: ");
     double precio = scanner.nextDouble();
+    
     System.out.println("Ingrese la cantidad de productos: ");
     int cantidad = scanner.nextInt();
 
+    // Calcular total de la compra
     double total = precio * cantidad;
-    System.out.println("El subtotal de la compra es: " + total);
+    System.out.println("El total de la compra es: $" + total);
 
-    // aca hace el descuento según el total
-    double descuento = 0;
-    double totalConDescuento = total;
+    // Verificar condiciones para la promoción
+    // El cliente puede acceder si es mayor de 18 años Y (compró al menos 3 unidades O gastó más de $5000)
+    boolean esMayorDeEdad = edad > 18;
+    boolean comproAlMenos3Unidades = cantidad >= 3;
+    boolean gastoMasDe5000 = total > 5000;
+    
+    boolean accedeAPromocion = esMayorDeEdad && (comproAlMenos3Unidades || gastoMasDe5000);
 
-    if(total >= 10000){
-      descuento = total * 0.20; 
-      totalConDescuento = total - descuento;
-      System.out.println("Descuento del 20% aplicado: $" + descuento);
-    }else if(total >= 5000 ){
-      descuento = total * 0.10; 
-      totalConDescuento = total - descuento;
-      System.out.println("Descuento del 10% aplicado: $" + descuento);
-    }else{
-      System.out.println("No hay descuento aplicable");
+    // Mostrar resultado
+    System.out.println("\n=== VERIFICACIÓN DE PROMOCIÓN ===");
+    System.out.println("Edad: " + edad + " años");
+    System.out.println("Cantidad comprada: " + cantidad + " unidades");
+    System.out.println("Total de la compra: $" + total);
+    
+    if (accedeAPromocion) {
+      System.out.println("¡FELICITACIONES! Usted accede a la promoción.");
+      if (esMayorDeEdad && comproAlMenos3Unidades && gastoMasDe5000) {
+        System.out.println("Cumple ambas condiciones: es mayor de edad, compró 3+ unidades y gastó más de $5000");
+      } else if (esMayorDeEdad && comproAlMenos3Unidades) {
+        System.out.println("Cumple por ser mayor de edad y comprar al menos 3 unidades");
+      } else if (esMayorDeEdad && gastoMasDe5000) {
+        System.out.println("Cumple por ser mayor de edad y gastar más de $5000");
+      }
+    } else {
+      System.out.println("Lo sentimos, no accede a la promoción.");
+      if (!esMayorDeEdad) {
+        System.out.println("Motivo: Debe ser mayor de 18 años");
+      } else {
+        System.out.println("Motivo: Debe comprar al menos 3 unidades O gastar más de $5000");
+      }
     }
 
-    System.out.println("Total con descuento: $" + totalConDescuento);
-
-    final double IVA = 0.21;
-    double totalConIVA = totalConDescuento + (totalConDescuento * IVA);
-    System.out.println("El total final con IVA es: $" + totalConIVA);
-
-    System.out.println("\n=== TICKET DE COMPRA ===");
-    System.out.println("Producto: " + nombre);
-    System.out.println("Precio unitario: $" + precio);
-    System.out.println("Cantidad: " + cantidad);
-    System.out.println("Subtotal: $" + total);
-    System.out.println("Descuento: $" + descuento);
-    System.out.println("Total con descuento: $" + totalConDescuento);
-    System.out.println("IVA (21%): $" + (totalConDescuento * IVA));
-    System.out.println("TOTAL FINAL: $" + totalConIVA);
-
-  // @Test
-  // void addition() {
-  //     assertEquals(2, 1 + 1);
-  // }
-}
+    scanner.close();
   }
+}
