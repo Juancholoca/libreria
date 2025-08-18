@@ -1,3 +1,6 @@
+// import static org.junit.jupiter.api.Assertions.assertEquals;
+
+// import org.junit.jupiter.api.Test;
 
 import java.util.Scanner;
 
@@ -5,13 +8,11 @@ public class Main {
   public static void main(String[] args) {
     Scanner scanner = new Scanner(System.in);
     
-    // Pedir datos del cliente
     System.out.println("Ingrese su edad: ");
     int edad = scanner.nextInt();
-    scanner.nextLine(); // Limpiar buffer
-    
+
     System.out.println("Ingrese el nombre del producto: ");
-    String nombre = scanner.nextLine();
+      String nombre = scanner.next();
     
     System.out.println("Ingrese el precio unitario del producto: ");
     double precio = scanner.nextDouble();
@@ -19,7 +20,6 @@ public class Main {
     System.out.println("Ingrese la cantidad de productos: ");
     int cantidad = scanner.nextInt();
 
-    // Calcular total de la compra
     double total = precio * cantidad;
     System.out.println("El total de la compra es: $" + total);
 
@@ -34,6 +34,7 @@ public class Main {
     // Mostrar resultado
     System.out.println("\n=== VERIFICACIÓN DE PROMOCIÓN ===");
     System.out.println("Edad: " + edad + " años");
+    System.out.println("Producto: " + nombre);
     System.out.println("Cantidad comprada: " + cantidad + " unidades");
     System.out.println("Total de la compra: $" + total);
     
@@ -55,6 +56,5 @@ public class Main {
       }
     }
 
-    scanner.close();
   }
 }
