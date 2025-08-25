@@ -1,17 +1,14 @@
-
 public class Libro {
     private String titulo;
     private int anioPublicacion;
     private Autor autor;
     
-    // Constructor
     public Libro(String titulo, int anioPublicacion, Autor autor) {
         this.titulo = titulo;
         this.anioPublicacion = anioPublicacion;
         this.autor = autor;
     }
     
-    // Método para mostrar información del libro y su autor
     public void mostrarInfo() {
         System.out.println("=== INFORMACIÓN DEL LIBRO ===");
         System.out.println("Título: " + titulo);
@@ -20,7 +17,6 @@ public class Libro {
         autor.mostrarInfo();
     }
     
-    // Getters
     public String getTitulo() {
         return titulo;
     }
